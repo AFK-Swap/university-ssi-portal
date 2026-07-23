@@ -87,26 +87,19 @@ LEDGER_URL=https://test.bcovrin.vonx.io AGENT_ENDPOINT=https://{ngrok_url} ./run
 > 💡 **Troubleshooting tip:**
 > If the above fails with a network error, **try switching to mobile data or a different Wi-Fi**.
 
-Run this once for the **issuer** agent and once for the **verifier** agent (in separate terminals, on separate ports) — the backend in this repo expects both to be reachable.
-
 ---
 
 ### 🖥️ Server Setup (`university-ssi-portal/demo/acapy`)
 
 ```bash
 # Clone this repository
-git clone -b credo-acapy https://github.com/CrypticConsultancyLimited/university-ssi-portal.git
+git clone https://github.com/AFK-Swap/university-ssi-portal.git
 
 cd university-ssi-portal/demo/acapy
 
 # Environment setup
 cp .env.sample .env
 # Then edit `.env` with correct variables:
-#   ACAPY_ADMIN_URL                    → e.g. http://localhost:8021
-#   ISSUER_API_PORT / VERIFIER_API_PORT → default 4000 / 4002
-#   ISSUER_AGENT_PUBLIC_ENDPOINT / VERIFIER_AGENT_PUBLIC_ENDPOINT → your ngrok URL
-#   ISSUER_AGENT_LABEL / VERIFIER_AGENT_LABEL
-#   ISSUER_DID / ISSUER_SEED, VERIFIER_DID / VERIFIER_SEED → bcovrin test DIDs
 
 # Install dependencies
 yarn install
@@ -117,9 +110,6 @@ yarn issuer
 yarn verifier
 ```
 
-On startup, `yarn issuer` automatically registers a fresh `Identity_Schema` (attributes: `name`, `studentId`, `email`, `department`) and a matching credential definition on the bcovrin test ledger — no manual schema management needed, since a new timestamped schema version is created on every run.
-
----
 
 ### 💻 Interface Setup (`university-ssi-portal/interface`)
 
@@ -131,9 +121,6 @@ cp .env.sample .env
 
 # For API v2 (recommended)
 NEXT_PUBLIC_API_URL=http://{your_ip_address}:4000/v2
-
-# For API v1 (not recommended)
-# NEXT_PUBLIC_API_URL=http://{your_ip_address}:4000/v1
 
 # Install dependencies
 yarn install
@@ -148,7 +135,7 @@ yarn dev
 
 Download the **Bifold app** from:
 
-👉 [`Click here to download`](https://drive.google.com/uc?export=download&id=10Qv5FNXOsp6-kyafJefXYYSe_v5bpfuq)
+👉 [`Click here to download`](https://play.google.com/store/apps/details?id=ca.bc.gov.BCWallet&hl=en)
 
 After installing:
 
@@ -166,28 +153,13 @@ After installing:
 
 ### 🧪 Testing the Setup
 
-1. Open the issuer interface → generate a connection invitation QR code
-2. Scan it with Bifold to connect
+1. Open the Sign Up interface → generate a connection invitation QR code
+2. Scan it with BC Wallet to connect
 3. Fill in **Name, Student ID, Department, Email** → issue the credential
-4. Accept the credential in Bifold
-5. Open the verifier interface → generate a connection invitation, scan with Bifold
-6. Share the requested proof (**Department + Student ID**) from Bifold
-7. Verifier interface shows the revealed attributes once the proof is validated
+4. Accept the credential in Wallet
+5. Open the Sign In interface → generate a connection invitation, scan with Wallet
+6. Share the requested proof (**Department + Student ID**) from Wallet
+7. Interface shows the revealed attributes once the proof is validated
+8. After successful verification you can access Student Dashboard & Profile.
 
 ---
-
-### 💡 Best Practices
-
-1. **Version Selection**
-
-   * Use API **v2** for all new projects
-   * Only use **v1** for legacy systems
-   * **Never mix versions** in a single flow
-2. **Error Handling**
-
-   * V2 provides more detailed error responses
-   * Implement clear error logging per version
-   * Log version-specific issues separately
-3. **Schema/Attribute Consistency**
-
-   * The attribute list must match exactly across three places: `utils/schema-credDef.ts` (schema registration), `credential.controller.ts` (credential preview), and `proof.controller.ts` (proof request) — a mismatch here is the most common source of `issuance-abandoned` errors.
