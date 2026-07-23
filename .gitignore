@@ -1,0 +1,30 @@
+# Dependencies
+**/node_modules/
+
+# Environment variables (contains real DIDs, seeds, ngrok URLs — never commit)
+**/.env
+
+# Yarn
+**/.yarn/
+**/.pnp.*
+
+# Next.js build output (demo/interface)
+**/.next/
+**/out/
+
+# TypeScript build output (demo/acapy, if you ever add a build step)
+**/dist/
+**/build/
+
+# Logs
+**/*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS/editor cruft
+**/.DS_Store
+**/Thumbs.db
+
+# Optional: uncomment if you don't want to share personal editor settings
+# .vscode/
