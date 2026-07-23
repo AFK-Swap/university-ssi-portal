@@ -133,7 +133,7 @@ yarn dev
 
 ### 📱 Mobile Wallet Setup
 
-Download the **Bifold app** from:
+Download the **BC Wallet app** from:
 
 👉 [`Click here to download`](https://play.google.com/store/apps/details?id=ca.bc.gov.BCWallet&hl=en)
 
